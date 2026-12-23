@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aunque hoy no pueda abrazarte ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #180b13;
+    color: #f9e9e9;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    color: #e8c58d;
+    animation: twinkle 3s infinite alternate;
+    opacity: .5;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; transform: scale(.8); }
+    to { opacity: .9; transform: scale(1.3); }
+}
+
+section {
+    position: relative;
+    z-index: 1;
+    padding: 90px 22px;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+    radial-gradient(ellipse at center, #572437 0%, #301421 48%, #180b13 100%);
+}
+
+.hero-content {
+    max-width: 760px;
+    animation: appear 2s ease;
+}
+
+.small {
+    color: #d9b78c;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 10vw, 105px);
+    font-weight: normal;
+    color: #f5d6c6;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    color: #e7cbd0;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.scroll {
+    display: inline-block;
+    margin-top: 55px;
+    color: #e6c39b;
+    text-decoration: none;
+    border: 1px solid #b98b78;
+    padding: 13px 28px;
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.scroll:hover {
+    background: #a44c67;
+    color: white;
+}
+
+.section-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(42px, 7vw, 65px);
+    color: #eac1bd;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.card {
+    max-width: 790px;
+    margin: auto;
+    background: rgba(255, 239, 230, .055);
+    border: 1px solid rgba(226, 181, 164, .2);
+    border-radius: 22px;
+    padding: clamp(25px, 5vw, 48px);
+    box-shadow: 0 15px 50px rgba(0,0,0,.2);
+}
+
+.card p {
+    color: #ead9d8;
+    font-size: 14px;
+    line-height: 2.15;
+    margin-bottom: 19px;
+    text-align: justify;
+}
+
+.highlight {
+    color: #f2c5bd;
+    font-weight: 500;
+}
+
+.date {
+    text-align: center;
+    color: #c99e91;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.divider {
+    text-align: center;
+    color: #d8aa91;
+    font-size: 25px;
+    margin: 30px 0;
+}
+
+.quote {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #f1c8c0;
+    font-size: 22px;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: auto;
+}
+
+.final-section {
+    text-align: center;
+    background: linear-gradient(180deg, #180b13, #391524);
+}
+
+.envelope {
+    width: min(320px, 85vw);
+    height: 205px;
+    margin: 45px auto 25px;
+    position: relative;
+    cursor: pointer;
+    perspective: 900px;
+}
+
+.envelope-base {
+    position: absolute;
+    inset: 0;
+    background: #a34d62;
+    border-radius: 7px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.4);
+}
+
+.envelope-base:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 49%, #87394e 50%);
+    clip-path: polygon(0 0, 100% 0, 50% 70%);
+    z-index: 3;
+}
+
+.envelope-base:after {
+    content: "❤";
+    position: absolute;
+    top: 44%;
+    left: 44%;
+    color: #f9dfc5;
+    font-size: 36px;
+    z-index: 4;
+}
+
+.flap {
+    position: absolute;
+    inset: 0;
+    background: #c57982;
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top;
+    transition: transform 1s;
+    z-index: 5;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.letter {
+    position: absolute;
+    width: 88%;
+    height: 175px;
+    left: 6%;
+    bottom: 8px;
+    background: #fff0dc;
+    color: #542b39;
+    border-radius: 5px;
+    padding: 18px 13px;
+    transition: transform 1s;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+}
+
+.envelope.open .letter {
+    transform: translateY(-145px);
+    z-index: 6;
+}
+
+.open-text {
+    color: #d9b99b;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+#finalMessage {
+    display: none;
+    max-width: 720px;
+    margin: 65px auto 0;
+    padding: 35px 25px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(226,181,164,.3);
+    border-radius: 20px;
+    animation: appear 1.5s ease;
+}
+
+#finalMessage h2 {
+    font-family: 'Great Vibes', cursive;
+    color: #f3c9c1;
+    font-size: 55px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+#finalMessage p {
+    color: #ead9d8;
+    font-size: 14px;
+    line-height: 2.1;
+    margin-bottom: 15px;
+}
+
+.signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    color: #e9b9b5;
+    margin-top: 25px;
+}
+
+footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 35px 15px;
+    color: #a9898d;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.heart {
+    color: #e6a3a7;
+    animation: beat 1.5s infinite;
+    display: inline-block;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.25); }
+}
+
+@media(max-width: 600px) {
+    section { padding: 70px 17px; }
+    .card p { font-size: 13px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="small">23 de diciembre de 2026</div>
+        <h1>Aunque hoy no pueda abrazarte...</h1>
+        <p>
+            He querido preparar algo para ti.<br>
+            Porque incluso en los días que no salen como esperamos,
+            quiero recordarte lo muchísimo que te quiero.
+        </p>
+        <a href="#carta" class="scroll">Tengo algo que decirte ♡</a>
+    </div>
+</section>
+
+<section id="carta">
+    <div class="date">UNAS PALABRAS PARA TI</div>
+    <h2 class="section-title">Mi niña preciosa...</h2>
+
+    <div class="card">
+        <p>
+            Amor, sé que hoy no ha sido precisamente uno de esos días
+            que te gustaría recordar. Desde esta mañana, cuando te
+            encontrabas mal, tenías fiebre y la garganta te estaba
+            dando tantos problemas, no he dejado de pensar en ti.
+        </p>
+
+        <p>
+            Sé que hoy has tenido que ir al médico, desplazarte hasta
+            Coruña y pasar un día bastante complicado. Y de verdad,
+            cariño, ojalá pudiera quitarte un poquito de ese malestar
+            y hacer que hoy fuese mucho más fácil para ti.
+        </p>
+
+        <p>
+            Me da muchísima rabia saber que estás así. No porque
+            quiera que estés siempre perfecta o que nunca tengas
+            un día malo, sino porque te quiero muchísimo y me duele
+            saber que alguien tan importante para mí no se encuentra bien.
+        </p>
+
+        <p>
+            Pero quiero que sepas una cosa: no tienes que preocuparte
+            por nada más de lo necesario. Ahora mismo lo importante
+            es que descanses, te cuides y sigas las indicaciones
+            de los médicos. No tienes que demostrarme absolutamente
+            nada ni hacer ningún esfuerzo para estar conmigo.
+        </p>
+
+        <div class="divider">♡ ♡ ♡</div>
+
+        <p>
+            También quiero hablarte de algo que hoy he echado muchísimo
+            de menos: <span class="highlight">poder verte y abrazarte.</span>
+        </p>
+
+        <p>
+            Joder, amor, no sabes las ganas que tenía de estar contigo.
+            Hoy me habría encantado poder acercarme a ti, darte un abrazo
+            enorme, llenarte de besitos y quedarme a tu lado un buen rato.
+            Me habría encantado mirarte y recordarte en persona lo mucho
+            que te quiero.
+        </p>
+
+        <p>
+            Aunque no hayamos podido vernos, he intentado acompañarte
+            de la mejor manera que he sabido. Espero de corazón que
+            hayas sentido que estaba ahí, pendiente de ti, preocupado
+            por cómo estabas y deseando que te encontraras mejor.
+        </p>
+
+        <p>
+            Y sí, te he echado muchísimo de menos. Hoy me ha faltado
+            ese ratito contigo, esos abrazos, tus besos y todas esas
+            pequeñas cosas que para mí hacen que cualquier día sea
+            muchísimo mejor.
+        </p>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Echo de menos tu voz...</h2>
+
+    <div class="card">
+        <p>
+            Hay otra cosita que quería decirte, amor. Me jode muchísimo
+            no poder hacer llamadas contigo como hacemos normalmente.
+            Echo de menos escucharte, hablar contigo, contarte cualquier
+            tontería y quedarnos un rato hablando de nuestras cosas.
+        </p>
+
+        <p>
+            Pero entiendo perfectamente que ahora mismo casi no puedas
+            hablar y que hacerlo te resulte complicado. Y quiero que
+            tengas clarísimo que no tienes que forzarte por mí.
+        </p>
+
+        <p>
+            Aunque me encantaría escuchar tu voz, aunque hoy haya echado
+            de menos nuestras llamadas y aunque tenga muchísimas ganas
+            de hablar contigo, <span class="highlight">tu salud está por
+            encima de cualquier llamada, cualquier conversación y cualquier
+            cosa.</span>
+        </p>
+
+        <p>
+            Ya tendremos tiempo de hablar durante horas, de reírnos,
+            de contarnos nuestras cosas y de hacer esas llamadas que
+            tanto me gustan. No hay ninguna prisa.
+        </p>
+
+        <p>
+            Ahora quiero que descanses. Y si algún día no podemos hablar,
+            recuerda que eso no cambia ni un poquito lo que siento por ti.
+            Puedes contar conmigo incluso cuando no tengas fuerzas
+            para decirme una sola palabra.
+        </p>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Quiero que recuerdes esto...</h2>
+
+    <div class="card">
+        <p>
+            No quiero que pienses que tienes que estar siempre contenta,
+            que tienes que contestarme rápido o que tienes que hacer
+            cualquier cosa para que yo esté bien.
+        </p>
+
+        <p>
+            Quiero que puedas ser tú misma conmigo. Que puedas contarme
+            cuando algo te duele, cuando estás cansada, cuando tienes
+            miedo o cuando simplemente no tienes un buen día.
+        </p>
+
+        <p>
+            No todos los días van a ser bonitos, mi vida. Habrá días
+            en los que tengamos ganas de comernos el mundo y otros
+            en los que lo único que necesitemos sea descansar.
+            Y yo quiero compartir contigo ambas partes.
+        </p>
+
+        <p>
+            Hoy no hemos podido estar juntos, pero eso no significa
+            que haya dejado de sentirte cerca. Me importas muchísimo
+            y quiero que siempre tengas la tranquilidad de que puedes
+            contar conmigo, sin presiones y a tu manera.
+        </p>
+
+        <div class="divider">♡</div>
+
+        <p>
+            Ojalá mañana te encuentres un poquito mejor. Ojalá puedas
+            descansar, que la garganta te dé una tregua y que poco a
+            poco vuelvas a sentirte bien.
+        </p>
+
+        <p>
+            Y cuando llegue el momento de vernos, tengo un abrazo
+            pendiente contigo. De esos que duran muchísimo y en los
+            que parece que no hace falta decir nada más.
+        </p>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Una última cosita...</h2>
+    <p class="quote">
+        Si hoy pudiera pedir un deseo, no pediría nada para mí.
+        Simplemente pediría que mañana te despertases encontrándote
+        mejor y que pudiese volver a verte sonreír.
+    </p>
+</section>
+
+<section class="final-section">
+    <div class="small">HE GUARDADO ALGO PARA EL FINAL</div>
+    <h2 class="section-title">Abre tu pequeño regalo...</h2>
+
+    <p class="open-text">PULSA SOBRE EL SOBRE</p>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="envelope-base"></div>
+        <div class="letter">Una última carta para ti...</div>
+        <div class="flap"></div>
+    </div>
+
+    <div id="finalMessage">
+        <h2>Para mi amor...</h2>
+
+        <p>
+            No sé si estas palabras conseguirán transmitirte todo
+            lo que siento, pero quería que terminases este día
+            sabiendo algo muy importante.
+        </p>
+
+        <p>
+            Estoy súper enamorado de ti. Me encanta tenerte en mi vida,
+            me encanta compartir mis días contigo y me encanta saber
+            que tengo a una persona tan especial a mi lado.
+        </p>
+
+        <p>
+            Hoy me habría encantado estar ahí, abrazarte y hacerte
+            sentir un poquito mejor. Pero mientras llega ese momento,
+            quiero que sepas que estoy aquí, que te quiero muchísimo
+            y que no tienes que pasar por tus días complicados
+            fingiendo que todo está bien.
+        </p>
+
+        <p>
+            Gracias por ser tú, por dejarme formar parte de tu vida
+            y por todos los momentos tan bonitos que estamos creando.
+            No sabes lo feliz que me hace poder quererte.
+        </p>
+
+        <p>
+            Descansa mucho, cuídate y no te preocupes por nada más
+            de lo necesario. Ya llegará el momento de volver a vernos,
+            de abrazarnos, de besarnos y de recuperar todos esos
+            ratitos que hoy nos han faltado.
+        </p>
+
+        <p>
+            Y si algo quiero que te quede claro después de leer esto
+            es que, incluso en un día como hoy, sigo sintiéndome
+            afortunado de tenerte en mi vida.
+        </p>
+
+        <p>
+            Te quiero muchísimo, Laura. Hoy, mañana y en todos
+            los días que nos quedan por compartir.
+        </p>
+
+        <div class="signature">Con todo mi amor ♡</div>
+    </div>
+</section>
+
+<footer>
+    HECHO CON TODO MI AMOR, PARA TI, LAURA.
+    <br><br>
+    23 · 12 · 2026 <span class="heart">♥</span>
+</footer>
+
+<script>
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 75; i++) {
+    const star = document.createElement("span");
+    star.className = "star";
+    star.innerHTML = "✦";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.fontSize = (Math.random() * 10 + 5) + "px";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    stars.appendChild(star);
+}
+
+let opened = false;
+
+function openLetter() {
+    if (opened) return;
+
+    opened = true;
+
+    document.getElementById("envelope").classList.add("open");
+
+    setTimeout(() => {
+        document.getElementById("finalMessage").style.display = "block";
+        document.getElementById("finalMessage").scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }, 1100);
+}
+</script>
+
+</body>
+</html>
